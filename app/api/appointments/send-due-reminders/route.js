@@ -23,6 +23,9 @@ export async function GET(request) {
     const summary = await sendTomorrowsAppointmentReminders();
     return NextResponse.json(summary);
   } catch (err) {
+    // Logged so a failing daily pass shows up in Vercel's logs instead of
+    // silently sending nothing (it failed unseen for five weeks).
+    console.error('Automatic appointment reminder pass failed', err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
