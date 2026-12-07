@@ -17536,3 +17536,30 @@ button.pet-photo-badge { width: 24px; height: 24px; right: -5px; bottom: -5px; p
   border: 1px dashed #d9a400 !important;
   cursor: pointer;
 }
+
+/* Wind forecast (migration 263): windy afternoons at Jebel Ali. */
+.wind-day-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #1d4f91;
+  line-height: 1.1;
+}
+.wind-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.8rem;
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px;
+  background: #e8f0fb;
+  border: 1px solid #b9cdee;
+  color: #1d3f6e;
+  font-size: 0.85rem;
+}
+.wind-banner-day {
+  white-space: nowrap;
+}
+.wind-banner-note {
+  color: #4a6185;
+}

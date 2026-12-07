@@ -62,6 +62,10 @@
     {
       "path": "/api/whatsapp/app-invite-sweep",
       "schedule": "8,23,38,53 5-15 * * *"
+    },
+    {
+      "path": "/api/wind-forecast/sweep",
+      "schedule": "7 2,6 * * *"
     }
   ]
 }
