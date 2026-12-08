@@ -937,6 +937,12 @@ export default function ClientDetailPage() {
           <button type="button" className="secondary" onClick={downloadStatement}>
             📄 <span className="fo-long">Statement </span>PDF
           </button>
+          {payLink?.link && (
+            <button type="button" className="secondary" onClick={() => window.open(`/api/clients/${id}/donations-pdf?t=${Date.now()}`, '_blank')}
+              title="Every payment made through the pay link, by the client and by supporters, with where it went">
+              💝 <span className="fo-long">Donations </span>PDF
+            </button>
+          )}
           <button type="button" className={payLinkOpen ? '' : 'secondary'} onClick={openPayLink} disabled={payLinkBusy} aria-expanded={payLinkOpen}
             title="A personal link: anyone can pay any amount towards this client's account, applied to their bills automatically">
             💳 <span className="fo-long">Pay link</span><span className="fo-short">Link</span>
