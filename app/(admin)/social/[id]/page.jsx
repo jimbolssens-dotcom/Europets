@@ -20,6 +20,7 @@
 
 'use client';
 
+import { moveMedia } from '@/lib/socialReorder';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { REEL_MUSIC, reelItems, reelKey, reelTimeline, reelContents, preparedClip, storyItems } from '@/lib/socialReelPlan';
@@ -87,6 +88,7 @@ export default function SocialPostPage() {
   // The photo being touched up (its media index), and the AI's three
   // versions of whichever text was last remixed ({ field, tone, options }).
   const [touching, setTouching] = useState(null);
+  const [dragFrom, setDragFrom] = useState(null); // the photo being dragged to a new place
   const [remix, setRemix] = useState(null);
   const [layout, setLayout] = useState(null);
   // What the layout preview was last drawn with (follows typing after a
@@ -217,7 +219,7 @@ export default function SocialPostPage() {
     patch({ ...edits(), layout: next }, 'layout');
   }
 
-  const withSubs = (map) => post.media.map((m, i) => (m.kind === 'video' && map[i] ? { ...m, subtitles: map[i] } : m));
+  const withSubs = (map, media = post.media) => media.map((m, i) => (m.kind === 'video' && map[i] ? { ...m, subtitles: map[i] } : m));
 
   // Switching a clip's subtitles on listens to it the first time (about
   // ten seconds); after that it's kept, so on and off is instant.
@@ -313,6 +315,20 @@ export default function SocialPostPage() {
   function setCover(i) {
     if (!editable || post.media[i].excluded) return;
     patch({ ...edits(), cover_index: i }, 'cover');
+  }
+
+  // Change the order the photos go out in (cover first, then this order);
+  // the cover, reel lines, subtitles and layout picks move with each photo.
+  function moveItem(from, to) {
+    if (!editable || busy) return;
+    const moved = moveMedia({ media: post.media, cover_index: post.cover_index, reel_lines: reelLines, layout, subs }, from, to);
+    if (!moved) return;
+    setTouching(null);
+    setReelLines(moved.reel_lines);
+    setLayout(moved.layout);
+    setSubs(moved.subs);
+    setPost((p) => ({ ...p, media: moved.media, cover_index: moved.cover_index }));
+    patch({ ...edits(), media: withSubs(moved.subs, moved.media), cover_index: moved.cover_index, reel_lines: moved.reel_lines, layout: moved.layout }, 'order');
   }
 
   function toggleExcluded(i) {
@@ -528,10 +544,19 @@ export default function SocialPostPage() {
           </div>
         )}
 
+        {editable && post.media.length > 1 && <p className="social-order-hint">Drag the photos, or use ◀ ▶, to change their order. The cover always goes first.</p>}
         {post.media.length > 0 && (
         <div className="social-media-strip">
           {post.media.map((m, i) => (
-            <figure key={m.path} className={`social-media${i === post.cover_index ? ' social-media-cover' : ''}${m.excluded ? ' social-media-out' : ''}`}>
+            <figure
+              key={m.path}
+              className={`social-media${i === post.cover_index ? ' social-media-cover' : ''}${m.excluded ? ' social-media-out' : ''}${dragFrom === i ? ' social-media-dragging' : ''}`}
+              draggable={editable && !busy}
+              onDragStart={(e) => { setDragFrom(i); e.dataTransfer.effectAllowed = 'move'; }}
+              onDragOver={(e) => { if (dragFrom !== null) e.preventDefault(); }}
+              onDrop={(e) => { e.preventDefault(); if (dragFrom !== null) moveItem(dragFrom, i); setDragFrom(null); }}
+              onDragEnd={() => setDragFrom(null)}
+            >
               <button type="button" className="social-media-pick" onClick={() => setCover(i)} disabled={!editable} title={editable ? 'Use as the cover' : undefined}>
                 {m.kind === 'video' ? (
                   <video src={m.url} poster={m.preview_path ? m.preview_url : undefined} muted playsInline controls={!editable} />
@@ -547,6 +572,12 @@ export default function SocialPostPage() {
               <figcaption>
                 {i === post.cover_index && !m.excluded && <span className="social-chip social-chip-pink">Cover</span>}
                 {m.kind === 'video' && <span className="social-chip">▶ video</span>}
+                {editable && post.media.length > 1 && (
+                  <span className="social-media-move">
+                    <button type="button" onClick={() => moveItem(i, i - 1)} disabled={i === 0 || !!busy} aria-label="Move earlier" title="Move earlier">◀</button>
+                    <button type="button" onClick={() => moveItem(i, i + 1)} disabled={i === post.media.length - 1 || !!busy} aria-label="Move later" title="Move later">▶</button>
+                  </span>
+                )}
                 {editable && (
                   <button type="button" className="social-link-button" onClick={() => toggleExcluded(i)} disabled={!!busy}>
                     {m.excluded ? 'Use it' : 'Leave out'}

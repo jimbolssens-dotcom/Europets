@@ -17563,3 +17563,34 @@ button.pet-photo-badge { width: 24px; height: 24px; right: -5px; bottom: -5px; p
 .wind-banner-note {
   color: #4a6185;
 }
+
+/* Social post: changing the order of the photos (lib/socialReorder.js). */
+.social-order-hint {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  color: #777;
+}
+.social-media[draggable='true'] {
+  cursor: grab;
+}
+.social-media-dragging {
+  opacity: 0.45;
+}
+.social-media-move {
+  display: inline-flex;
+  gap: 2px;
+}
+.social-media-move button {
+  min-width: 34px;
+  min-height: 30px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  line-height: 1;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.social-media-move button:disabled {
+  opacity: 0.35;
+}
