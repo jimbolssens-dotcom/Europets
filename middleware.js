@@ -52,6 +52,8 @@ const PUBLIC_PATTERNS = [
   /^\/api\/social-posts\/publish-sweep$/, // Vercel Cron's five-minute Social post publishing; same CRON_SECRET check as the other cron routes.
   /^\/api\/whatsapp\/app-invite-sweep$/, // Vercel Cron's app invites (migration 232); same CRON_SECRET check as the other cron routes.
   /^\/api\/whatsapp\/nudge-sweep$/, // Vercel Cron's own five-minute trigger — same reasoning as the other two cron routes above.
+  /^\/api\/mail-connector\/[^/]+(\/check)?$/, // Claude's mail connector (claude.ai can't carry a staff cookie): the route checks MAIL_CONNECTOR_KEY in the path itself and 404s anything else
+  /^\/\.well-known\/oauth-(protected-resource|authorization-server)(\/.*)?$/, // claude.ai looks for these when a connector is added; a plain 404 (no OAuth, the key is in the URL) instead of the login page, which it can't read
   // Report/invoice PDFs staff link directly to a client via WhatsApp/email
   // (see ReportShareActions and the invoice/consult pages) — these need to
   // open for the client with no login, same reasoning as the rest of this
