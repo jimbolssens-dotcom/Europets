@@ -48,6 +48,7 @@ const PUBLIC_PATTERNS = [
   /^\/api\/social-duty\/sweep$/, // Vercel Cron's daily Social post duty (assign, nudge, tell the admin); same CRON_SECRET check as the other cron routes.
   /^\/api\/stock\/low-sweep$/, // Vercel Cron's hourly low-stock alert (migration 229); same CRON_SECRET check as the other cron routes.
   /^\/api\/social-plan\/weekly$/, // Vercel Cron's Monday-morning Social plan; same CRON_SECRET check as the other cron routes.
+  /^\/api\/app-costs\/monthly$/, // Vercel Cron's monthly app-cost statement on the 1st (migration 264); same CRON_SECRET check as the other cron routes.
   /^\/api\/wind-forecast\/sweep$/, // Vercel Cron's morning wind forecast refresh (migration 263); same CRON_SECRET check as the other cron routes.
   /^\/api\/social-posts\/publish-sweep$/, // Vercel Cron's five-minute Social post publishing; same CRON_SECRET check as the other cron routes.
   /^\/api\/whatsapp\/app-invite-sweep$/, // Vercel Cron's app invites (migration 232); same CRON_SECRET check as the other cron routes.

@@ -339,6 +339,21 @@ export async function POST(request) {
       await handleInboundMessage(message, contactPhone);
     }
     for (const status of value.statuses || []) {
+      // Meta's billing info for the message (migration 264), counted on
+      // the monthly app-cost statement. Once per message: later hops of
+      // the same message are ignored.
+      if (status.pricing && status.id) {
+        const { error: pricingError } = await supabaseAdmin.from('whatsapp_billable_messages').upsert(
+          {
+            wa_message_id: status.id,
+            category: status.pricing.category || null,
+            pricing_model: status.pricing.pricing_model || null,
+            billable: status.pricing.billable === true || status.pricing.type === 'regular',
+          },
+          { onConflict: 'wa_message_id', ignoreDuplicates: true }
+        );
+        if (pricingError) console.error('Failed to log WhatsApp pricing', status.id, pricingError);
+      }
       // Meta reports every hop (sent -> delivered -> read); only bother
       // persisting the ones a human glancing at the inbox would care about.
       if (['delivered', 'read', 'failed'].includes(status.status)) {
