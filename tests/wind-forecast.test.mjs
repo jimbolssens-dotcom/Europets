@@ -32,3 +32,12 @@ test('gusty but not consistent, a windy morning, or just under: not windy', () =
   assert.equal(windLabel(days[0]), null);
   assert.equal(WIND_THRESHOLD_KN, 14);
 });
+
+test('past days drop out of the wind forecast range', async () => {
+  const { windFromDay, dubaiToday } = await import('../lib/windForecast.js');
+  assert.equal(windFromDay('2026-12-07', '2026-12-13'), '2026-12-13');
+  assert.equal(windFromDay('2026-12-14', '2026-12-13'), '2026-12-14');
+  assert.equal(windFromDay('2026-12-13', '2026-12-13'), '2026-12-13');
+  // 22:30 UTC on the 12th is already the 13th in Dubai.
+  assert.equal(dubaiToday(new Date('2026-12-12T22:30:00Z')), '2026-12-13');
+});
