@@ -8,7 +8,11 @@ pet names here; thread refs are the first 8 characters of the client id.
 
 - **Accountant's email** for the monthly app-cost statement (Accounting >
   App Costs, migration 264). Until set it goes to the clinic address on
-  the 1st. Also: cancel the second Supabase Pro plan, then untick it there.
+  the 1st. The "second Supabase Pro plan" was Kitelantis (separate org,
+  billed on the 7th), not a Europets duplicate: unticked and relabelled
+  in App Costs on 20 Dec. Nothing to cancel on Europets. The compute
+  add-on row ($15) overstates: the $10 compute credit makes it about $5
+  net (not yet changed).
 - **WhatsApp assistant decisions** (see `docs/concierge-review/2026-12-17.md`):
   booking after a handover; cancelling when the client confirms; consult
   hours (staff say 9:30 to 10:45 and 4:30 to 6:45); invoices Meta blocks
@@ -23,9 +27,9 @@ pet names here; thread refs are the first 8 characters of the client id.
 
 ## Scheduled task
 
-- The twice-weekly concierge review (Mon and Thu, about 08:00 UAE) fires
-  into the old session. Once the project session exists, point it there
-  (update the scheduled task's target) or recreate it from the project.
+- The twice-weekly concierge review (Mon and Thu, 07:58 UAE) was
+  recreated from the project on 20 Dec as a fresh-session task that
+  clones this repo each run; the old session's task is paused.
   Playbook: `docs/concierge-review/PLAYBOOK.md`.
 
 ## Useful facts
