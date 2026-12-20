@@ -10,9 +10,9 @@ pet names here; thread refs are the first 8 characters of the client id.
   App Costs, migration 264). Until set it goes to the clinic address on
   the 1st. The "second Supabase Pro plan" was Kitelantis (separate org,
   billed on the 7th), not a Europets duplicate: unticked and relabelled
-  in App Costs on 20 Dec. Nothing to cancel on Europets. The compute
-  add-on row ($15) overstates: the $10 compute credit makes it about $5
-  net (not yet changed).
+  in App Costs on 20 Dec. Nothing to cancel on Europets. Also set the
+  compute add-on to $5 (net of the $10 credit) and Pro to $26.25 (incl.
+  VAT).
 - **WhatsApp assistant decisions** (see `docs/concierge-review/2026-12-17.md`):
   booking after a handover; cancelling when the client confirms; consult
   hours (staff say 9:30 to 10:45 and 4:30 to 6:45); invoices Meta blocks
