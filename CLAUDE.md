@@ -15,6 +15,12 @@
   the personal Hobby account `jimbolssens-dotcom`. Call the Vercel tools
   WITHOUT `teamId` — passing `team_5sYq4rnyb3ApDF8MlYUJyHJv` returns 403.
   The marketing site is the separate `website` project.
+- **Clinic email: info@epc.vet** (100webspace, `mbox.100ws.com`; the
+  Hotmail address forwards into it). Claude reaches it through the
+  "Europets mail" custom connector (`/api/mail-connector/<key>`), not
+  Gmail: the Gmail connector is Jim's personal account. Details, status
+  and key rotation: `docs/MAIL_CONNECTOR.md`. Draft by default; send only
+  when Jim asks for that email to be sent.
 
 ## Merge without asking
 

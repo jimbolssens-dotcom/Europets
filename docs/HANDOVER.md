@@ -19,9 +19,11 @@ pet names here; thread refs are the first 8 characters of the client id.
   (#131049); the "no automated replies" switch; branches
   `thank-you-balance-summary`, `concierge-book-with-reason`,
   `concierge-vet-preference`.
-- **Mail connector** (`/api/mail-connector/<key>`, commit de0aaf02):
-  open `/check`, confirm it reads the info@ mailbox, then add it as a
-  custom connector in claude.ai Settings > Connectors.
+- **Mail connector for info@epc.vet** (see `docs/MAIL_CONNECTOR.md`):
+  live since 11 Dec, and `/check` logged into the mailbox then. Still
+  waiting on Jim to add it in claude.ai Settings > Connectors (he has the
+  URL; the key isn't in the repo), set "Send an email" to Always ask, and
+  test it with a draft. Then offer to go through the 4,703 unread.
 - INV-001748 (14 Dec): the card payment was lowered to the welfare price;
   if the card slip says 472.50, put it back and treat 68.25 as credit.
 
