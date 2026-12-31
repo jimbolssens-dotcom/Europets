@@ -36,7 +36,9 @@ test('a burst answered to staff is still held for staff after its first message 
   // Staff wrote 52 minutes earlier: they are in the thread.
   assert.equal(staffRecentlyEngaged(rainbow, lastRun), true);
   // The concierge marks the run as staff-active when handed over too.
-  assert.match(source, /if \(staffEngaged \|\| \(handedOver && staffRecentlyEngaged\(rows, now\)\)\) trace\.staffActive = true;/);
+  // (Since 31 Dec: whenever staff wrote within the hour, which covers this.)
+  assert.match(source, /if \(!force && !aiOwnsThread && \(staffEngaged \|\| staffRepliedRecently\(rows, now\)\)\) trace\.staffActive = true;/);
+  assert.equal(staffRepliedRecently(rainbow, lastRun), true);
   assert.equal(heldForStaff({ action: 'handover', trace: { staffActive: true } }), true);
 });
 
